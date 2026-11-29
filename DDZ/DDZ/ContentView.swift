@@ -135,7 +135,7 @@ class Player: ObservableObject{
             }
             if isStraightPair{return ("straightpair"+String(n), selectedCards[n-1].val)}
         }
-        if (n >= 6){ // Airplane
+        if (n >= 6){ // Airplane -- NEEDS IMPLEMENTING
         }
         return ("no", 0)
     }
@@ -286,8 +286,10 @@ struct ContentView: View {
             Image("background").ignoresSafeArea()
             
             VStack {
-                Button(action: {startGame()}, label: {Text("Start Game")})
-                Button(action: {startRound()}, label: {Text("Start Round")})
+                Button(action: {
+                    startGame();
+                    startRound()}, label: {Text("Start Game")})
+//                Button(action: {startRound()}/*, label: {Text("Start Round")})*/
                 Text(String(player1.name) + ": " + String(player1.score))
                 Text(String(player2.name) + ": " + String(player2.score))
                 Text(currentRule.0 + " " + String(currentRule.1))
@@ -319,8 +321,11 @@ struct ContentView: View {
                 VStack{
                     HStack{
                         Button(action: {
+                            processEvent(event: player2.playTurn())
+                        }, label: {Text("Play 2")})
+                        Button(action: {
                             processEvent(event: player2.pass())
-                            }, label: {Text("Play 2")})
+                        }, label: {Text("Pass 2")})
                     }
                     Text(describeCards(cards: player2.selectedCards))
                     HStack(spacing: -25){
